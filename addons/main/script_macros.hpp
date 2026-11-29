@@ -4,6 +4,8 @@
 #include "\x\cba\addons\main\script_macros_common.hpp"
 #include "\x\cba\addons\xeh\script_xeh.hpp"
 
+#define DFUNC(var1) TRIPLES(ADDON,fnc,var1)
+
 
 // bits for debugging
 // #define DEBUG_SYNCHRONOUS

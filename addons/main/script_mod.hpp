@@ -19,3 +19,6 @@
 
 #define AUTHOR { "Bernhard aka b-mayr-1984" }
 #define QAUTHOR QUOTE(AUTHOR)
+
+// for disabling cache for all modules
+// #define DISABLE_COMPILE_CACHE
