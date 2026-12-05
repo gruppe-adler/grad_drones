@@ -95,16 +95,9 @@ _waypointGroup setVariable ["LockOnCircles", _existingSuicideWaypoints, true];
 		private _drone = _x;
 
 		// acquire target
-		private _positionCode = { 
-			if (  _x isKindOf "CAManBase") exitWith { eyePos _x }; 
-			/* else */	
-			private _bottomOfModel = getPosASL _x; 
-			private _bbr = boundingBoxReal [_x, "ViewGeometry"];
-			private _heightOfModel = _bbr#1#2 - _bbr#0#2;
-			_bottomOfModel vectorAdd [0,0, _heightOfModel];	// return top of model
-		};
-		private _visibleTargets = _aliveTargets select { [objNull, "VIEW"] checkVisibility [getPosASL _drone, call _positionCode] != 0 };		// check line-of-sight
-		private _viableTargets = _visibleTargets select { !(_x isKindOf (typeOf _drone)) };		// don't lock on to drones of the same type
+
+		private _visibleTargets = _aliveTargets select { [_drone, _x] call FUNC(targetVisible) };	// check line-of-sight
+		private _viableTargets = _visibleTargets select { !(_x isKindOf (typeOf _drone)) };			// don't lock on to drones of the same type
 		private _target = selectRandom _viableTargets;
 		if (isNil "_target") exitWith {
 			[{ 
@@ -115,17 +108,8 @@ _waypointGroup setVariable ["LockOnCircles", _existingSuicideWaypoints, true];
 		_drone setVariable ["suicideTarget", _target, true];
 
 		// maintain list of drones with targets
-		GVAR(SuicideDrones) pushBack [_drone, _target];
+		GVAR(SuicideDrones) pushBack _drone;
 		publicVariable QGVAR(SuicideDrones);	
-		[{	// garbage collector for dead drones/targets
-			private _filterCode = { 
-				_x params ["_drone", "_target"]; 
-				(!alive _drone) || { !alive _target }; 
-			};
-			private _elementsWithDeadMembers = GVAR(SuicideDrones) select _filterCode;
-			SuicideDrones = GVAR(SuicideDrones) - _elementsWithDeadMembers;
-			publicVariable QGVAR(SuicideDrones);
-		}, 5] call CBA_fnc_addPerFrameHandler;
 
 		// kill drone once it collides with the target
 		_drone addEventHandler ["EpeContactStart", {
@@ -144,7 +128,11 @@ _waypointGroup setVariable ["LockOnCircles", _existingSuicideWaypoints, true];
 
 			if (_isInfantry && { (_drone distance2D _target) < 1 } ) then { _drone setDamage 1; };	// infantry needs special handling because it is so tiny that collision will take to long and look weird
 
-			if ((!alive _drone) || { !alive _target } ) then {			
+			private _targetVisible = [_drone, _target] call FUNC(targetVisible);	// check line-of-sight
+
+			if ((!alive _drone) || { !alive _target || { !_targetVisible } } ) then {			
+				["zen_common_showMessage", ["Lost contact with target"], allCurators] call CBA_fnc_targetEvent;	// send message to all curators
+				_drone setVariable ["suicideTarget", objNull, true];
 				[_handle] call CBA_fnc_removePerFrameHandler;	// exit loop
 			};
 

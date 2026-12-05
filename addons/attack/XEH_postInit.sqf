@@ -10,6 +10,19 @@ publicVariable QGVAR(SuicideDrones);
 if (!hasInterface) exitWith {};
 
 
+// garbage collector for dead drones/targets
+[{	
+	private _filterCode = { 
+		_x params ["_drone"]; 
+		private _target = _drone getVariable ["suicideTarget", objNull];
+		(!alive _drone) || { !alive _target }; 
+	};
+	private _elementsWithDeadMembers = GVAR(SuicideDrones) select _filterCode;
+	GVAR(SuicideDrones) = GVAR(SuicideDrones) - _elementsWithDeadMembers;
+	publicVariable QGVAR(SuicideDrones);
+}, 5] call CBA_fnc_addPerFrameHandler;
+
+
 // draw red line between suicide drone and its target (and react to waypoints being edited)
 ["zen_curatorDisplayLoaded", {	// wait for player to open Zeus for the 1st time as we need to check if zeus, and we cannot do that at mission time 0 due to race-condition
 	
@@ -17,8 +30,11 @@ if (!hasInterface) exitWith {};
 	addMissionEventHandler ["Draw3D", {
 		if (isNull curatorCamera) exitWith {};	// only draw when in Zeus mode
 		{
-			_x params ["_drone", "_target"];
-			drawLine3D [ASLToAGL getPosASL _drone, ASLToAGL getPosASL _target, [1,0,0,1], 10];
+			_x params ["_drone"];
+			private _target = _drone getVariable ["suicideTarget", objNull];
+			if !(isNull _target) then {
+				drawLine3D [ASLToAGL getPosASL _drone, ASLToAGL getPosASL _target, [1,0,0,1], 10];
+			};
 		} forEach GVAR(SuicideDrones);
 	}];
 
@@ -30,8 +46,11 @@ if (!hasInterface) exitWith {};
 			private _map = (_this#0);
 			// (_this#0) drawLine [getPos zeus1, getPos drone1, [1,0,0,1]];
 			{
-				_x params ["_drone", "_target"];
-				_map drawLine [getPos _drone, getPos _target, [1,0,0,1], 8];
+				_x params ["_drone"];
+				private _target = _drone getVariable ["suicideTarget", objNull];
+				if !(isNull _target) then {
+					_map drawLine [getPos _drone, getPos _target, [1,0,0,1], 8];
+				};
 			} forEach GVAR(SuicideDrones);
 		}];	
 	}, nil, 
