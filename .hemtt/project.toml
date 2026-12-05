@@ -14,33 +14,3 @@ include = [
     "overview_co.paa",
     "logo_small_ca.paa"
 ]
-
-
-# Launched with `hemtt launch`
-[hemtt.launch.default]
-workshop = [
-    "450814997",  # CBA_A3's Workshop ID
-    "1779063631", # Zeus Enhanced 
-    "3499977893", # Advanced Developer Tools
-    "463939057",  # ACE
-    # "1645973522", # Intercept Minimal Dev
-    # "1585582292", # Arma Debug Engine
-]
-mission = "grad_drones_test.Stratis" # Launch into existing Editor Mission
-parameters = [
-    "-mod=WS"
-]
-
-[hemtt.launch.debug]
-workshop = [
-    "450814997",  # CBA_A3's Workshop ID
-    "1779063631", # Zeus Enhanced 
-    "3499977893", # Advanced Developer Tools
-    "463939057",  # ACE
-    "1645973522", # Intercept Minimal Dev
-    "1585582292", # Arma Debug Engine
-]
-mission = "grad_drones_test.Stratis" # Launch into existing Editor Mission
-parameters = [
-    "-mod=WS"
-]

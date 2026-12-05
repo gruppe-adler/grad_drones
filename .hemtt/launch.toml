@@ -1,0 +1,30 @@
+# Launched with `hemtt launch`
+[default]
+workshop = [
+    "450814997",  # CBA_A3's Workshop ID
+    "1779063631", # Zeus Enhanced 
+    "3499977893", # Advanced Developer Tools
+    "463939057",  # ACE
+]
+mission = "grad_drones_test.Stratis" # Launch into existing Editor Mission
+
+
+# Launched with `hemtt launch ws`
+[ws]
+extends = "default"
+dlc = ["WS"]
+
+
+# Launched with `hemtt launch debug`
+[debug]
+extends = "default"
+workshop = [
+    "1645973522", # Intercept Minimal Dev
+    "1585582292", # Arma Debug Engine
+]
+
+
+# Launched with `hemtt launch debug-ws`
+[debug-ws]
+extends = "debug"
+dlc = ["WS"]

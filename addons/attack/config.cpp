@@ -10,7 +10,7 @@ class CfgPatches
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
-            "cba_main", "ace_interact_menu", "zen_common", "grad_drones_util", "functions_f_lxws"
+            "cba_main", "ace_interact_menu", "zen_common", "grad_drones_util"
         };
         VERSION_CONFIG;
     };
