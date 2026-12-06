@@ -113,6 +113,15 @@ GVAR(hasLXWS) = isClass(_lxWSConfig);
 private _prepareDemolitionDroneAction = ["prepareDemolitinDrone","Prepare Demolition Drone","\A3\Drones_F\Air_F_Gamma\UAV_01\Data\UI\Map_UAV_01_CA.paa",{ { _x call FUNC(prepareDemolitionDrone); } forEach curatorSelected#0; },{"UAV_01_base_F" call EFUNC(util,curatorSelectedIsKindOf);}] call ace_interact_menu_fnc_createAction;
 [["ACE_ZeusActions"], _prepareDemolitionDroneAction] call ace_interact_menu_fnc_addActionToZeus;
 
+private _spawnDroneSwarmAction = ["spawnDroneSwarm","Spawn Drone Swarm","\A3\Drones_F\Air_F_Gamma\UAV_01\Data\UI\UAV_01_CA.paa",{},{"UAV_01_base_F" call EFUNC(util,curatorSelectedIsKindOf);}] call ace_interact_menu_fnc_createAction;
+[["ACE_ZeusActions"], _spawnDroneSwarmAction] call ace_interact_menu_fnc_addActionToZeus;
+private _spawn2DronesAction = ["spawn2Drones","2 Drones","",{ { for "_i" from 1 to 2 do { [_x] call FUNC(spawnDroneSwarm); } } forEach curatorSelected#0; },{"UAV_01_base_F" call EFUNC(util,curatorSelectedIsKindOf);}] call ace_interact_menu_fnc_createAction;
+[["ACE_ZeusActions", "spawnDroneSwarm"], _spawn2DronesAction] call ace_interact_menu_fnc_addActionToZeus;
+private _spawn4DronesAction = ["spawn4Drones","4 Drones","",{ { for "_i" from 1 to 4 do { [_x] call FUNC(spawnDroneSwarm); } } forEach curatorSelected#0; },{"UAV_01_base_F" call EFUNC(util,curatorSelectedIsKindOf);}] call ace_interact_menu_fnc_createAction;
+[["ACE_ZeusActions", "spawnDroneSwarm"], _spawn4DronesAction] call ace_interact_menu_fnc_addActionToZeus;
+private _spawn8DronesAction = ["spawn8Drones","8 Drones","",{ { for "_i" from 1 to 8 do { [_x] call FUNC(spawnDroneSwarm); } } forEach curatorSelected#0; },{"UAV_01_base_F" call EFUNC(util,curatorSelectedIsKindOf);}] call ace_interact_menu_fnc_createAction;
+[["ACE_ZeusActions", "spawnDroneSwarm"], _spawn8DronesAction] call ace_interact_menu_fnc_addActionToZeus;
+
 if (GVAR(hasLXWS)) then {
 	private _prepareSniperDroneAction = ["prepareSniperDrone","Prepare Sniper Drone","\lxWS\air_f_lxWS\Data\UI\UAV_02_CA.paa",{ { _x call FUNC(prepareSniperDrone); } forEach curatorSelected#0; },{"UAV_02_Base_lxWS" call EFUNC(util,curatorSelectedIsKindOf);}] call ace_interact_menu_fnc_createAction;
 	[["ACE_ZeusActions"], _prepareSniperDroneAction] call ace_interact_menu_fnc_addActionToZeus;
