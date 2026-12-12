@@ -44,7 +44,7 @@ _waypointGroup setVariable ["LockOnCircles", _existingSuicideWaypoints, true];
 { 
 	params ["_waypointGroup", "_circleCenter"];
 
-	[_circleCenter] call FUNC(deleteLockOnCircle);	// remove green lock-on circles
+	[_circleCenter] call FUNC(deleteLockOnCircle);	// remove lock-on circle
 
 	private _searchRadius = GVAR(lockOnRadius)*1.5;
 

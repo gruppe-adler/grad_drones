@@ -65,7 +65,7 @@ if (!hasInterface) exitWith {};
 
 	}];
 
-	// move green circles when suicide waypoints move
+	// move circle when suicide waypoint moves
 	(getAssignedCuratorLogic player) addEventHandler ["CuratorWaypointEdited", {
 		params ["_curator", "_group", "_waypointID"];
 
@@ -75,7 +75,7 @@ if (!hasInterface) exitWith {};
 			private _circleCenter = objectFromNetId _x;
 			private _waypoint = _circleCenter getVariable ["LockOnTriggerWaypoint", objNull];
 			if (_waypoint isEqualTo _movedWaypoint) then {
-				_circleCenter setPos (getWPPos _waypoint);	// will implicitly move the green 3D circle
+				_circleCenter setPos (getWPPos _waypoint);	// will implicitly move the lock-on circle
 				private _lockOnTriggerCircleMarker = _circleCenter getVariable ["LockOnTriggerCircleMarkerName", ""];
 				_lockOnTriggerCircleMarker setMarkerPos (getWPPos _waypoint);	// move 2D circle on map
 			};
@@ -93,7 +93,7 @@ if (!hasInterface) exitWith {};
 			private _waypoint = _circleCenter getVariable ["LockOnTriggerWaypoint", objNull];
 			private _shallDelete = (_waypoint isEqualTo _deletedWaypoint) || !(_waypoint in (waypoints _group));
 			if (_shallDelete) then {
-				[_circleCenter] call FUNC(deleteLockOnCircle);	// remove green lock-on circles
+				[_circleCenter] call FUNC(deleteLockOnCircle);	// remove lock-on circle
 			};			
 		} forEach _LockOnCircles;
 	}];
