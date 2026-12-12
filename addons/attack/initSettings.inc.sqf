@@ -1,14 +1,11 @@
-/*
+
 [
-    QGVAR(enable),
+    QGVAR(autocreateDemoBlocksWithSuicideWaypoints),
     "CHECKBOX",
-    [LSTRING(enable_displayName), LSTRING(enable_description)],
+    [LSTRING(autocreateDemoBlocksWithSuicideWaypoints_displayName), LSTRING(autocreateDemoBlocksWithSuicideWaypoints_description)],
     [LSTRING(GradDrones), LSTRING(subCategory)],
-    false,
-    true,
-    {[] call FUNC(startMonitor);}
+    true
 ] call CBA_fnc_addSetting;
-*/
 
 [
     QGVAR(lockOnRadius),

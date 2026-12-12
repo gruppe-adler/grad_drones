@@ -34,6 +34,12 @@ _existingSuicideWaypoints pushBack (netId _circleCenter);
 _waypointGroup setVariable ["LockOnCircles", _existingSuicideWaypoints, true];
 
 
+// prepare demolition blocks (if so configured)
+if (GVAR(autocreateDemoBlocksWithSuicideWaypoints)) then {
+	{ _x call FUNC(prepareDemolitionDrone); } forEach _vics;
+};
+
+
 // steer drone into target if it is close enough
 [{ 	// condition code
 	params ["_waypointGroup", "_circleCenter"];
