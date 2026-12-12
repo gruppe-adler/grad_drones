@@ -33,7 +33,7 @@ if (!hasInterface) exitWith {};
 			_x params ["_drone"];
 			private _target = _drone getVariable ["suicideTarget", objNull];
 			if !(isNull _target) then {
-				drawLine3D [ASLToAGL getPosASL _drone, ASLToAGL getPosASL _target, [1,0,0,1], 10];
+				drawLine3D [ASLToAGL getPosASL _drone, ASLToAGL getPosASL _target, [1,0.1,0,1] /* orange */, 10];
 			};
 		} forEach GVAR(SuicideDrones);
 	}];
@@ -49,7 +49,7 @@ if (!hasInterface) exitWith {};
 				_x params ["_drone"];
 				private _target = _drone getVariable ["suicideTarget", objNull];
 				if !(isNull _target) then {
-					_map drawLine [getPos _drone, getPos _target, [1,0,0,1], 8];
+					_map drawLine [getPos _drone, getPos _target, [1,0.47,0,1] /* orange */, 8];
 				};
 			} forEach GVAR(SuicideDrones);
 		}];	
@@ -110,10 +110,10 @@ GVAR(hasLXWS) = isClass(_lxWSConfig);
 
 
 // ACE menu with Zeus utilities
-private _prepareDemolitionDroneAction = ["prepareDemolitinDrone","Prepare Demolition Drone","\A3\Drones_F\Air_F_Gamma\UAV_01\Data\UI\Map_UAV_01_CA.paa",{ { _x call FUNC(prepareDemolitionDrone); } forEach curatorSelected#0; },{"UAV_01_base_F" call EFUNC(util,curatorSelectedIsKindOf);}] call ace_interact_menu_fnc_createAction;
+private _prepareDemolitionDroneAction = ["prepareDemolitinDrone","Prepare Demolition Drone","\A3\ui_f\data\igui\cfg\simpleTasks\types\destroy_ca.paa",{ { _x call FUNC(prepareDemolitionDrone); } forEach curatorSelected#0; },{"UAV_01_base_F" call EFUNC(util,curatorSelectedIsKindOf);}] call ace_interact_menu_fnc_createAction;
 [["ACE_ZeusActions"], _prepareDemolitionDroneAction] call ace_interact_menu_fnc_addActionToZeus;
 
-private _spawnDroneSwarmAction = ["spawnDroneSwarm","Spawn Drone Swarm","\A3\Drones_F\Air_F_Gamma\UAV_01\Data\UI\UAV_01_CA.paa",{},{"UAV_01_base_F" call EFUNC(util,curatorSelectedIsKindOf);}] call ace_interact_menu_fnc_createAction;
+private _spawnDroneSwarmAction = ["spawnDroneSwarm","Spawn Drone Swarm","\a3\ui_f_curator\data\CfgMPGameTypes\zgm_ca.paa",{},{"UAV_01_base_F" call EFUNC(util,curatorSelectedIsKindOf);}] call ace_interact_menu_fnc_createAction;
 [["ACE_ZeusActions"], _spawnDroneSwarmAction] call ace_interact_menu_fnc_addActionToZeus;
 private _spawn2DronesAction = ["spawn2Drones","2 Drones","",{ { for "_i" from 1 to 2 do { [_x] call FUNC(spawnDroneSwarm); } } forEach curatorSelected#0; },{"UAV_01_base_F" call EFUNC(util,curatorSelectedIsKindOf);}] call ace_interact_menu_fnc_createAction;
 [["ACE_ZeusActions", "spawnDroneSwarm"], _spawn2DronesAction] call ace_interact_menu_fnc_addActionToZeus;
@@ -127,7 +127,7 @@ if (GVAR(hasLXWS)) then {
 	[["ACE_ZeusActions"], _prepareSniperDroneAction] call ace_interact_menu_fnc_addActionToZeus;
 };
 
-private _makeSuicideWaypointAction = ["makeSuicideWaypoint","Make Suicide Waypoint","\A3\ui_f\data\igui\cfg\simpleTasks\types\destroy_ca.paa",{ { _x call FUNC(makeSuicideWaypoint); } forEach curatorSelected#2; },{ true /* define condition */}] call ace_interact_menu_fnc_createAction;
+private _makeSuicideWaypointAction = ["makeSuicideWaypoint","Make Suicide Waypoint","\a3\ui_f_curator\data\CfgWrapperUI\Cursors\curatorMoveIn_ca.paa",{ { _x call FUNC(makeSuicideWaypoint); } forEach curatorSelected#2; },{ true /* define condition */}] call ace_interact_menu_fnc_createAction;
 [["ACE_ZeusActions", "ZeusWaypoints"], _makeSuicideWaypointAction] call ace_interact_menu_fnc_addActionToZeus;
 
 private _detonateDroneAction = ["detonateDrone","Detonate Drone","\A3\ui_f\data\igui\cfg\simpleTasks\types\destroy_ca.paa", { (vehicle remoteControlled player) setDamage 1;  },{ ((attachedObjects vehicle remoteControlled player) select { _x isKindOf "ModuleExplosive_DemoCharge_F"}) isNotEqualTo [] }] call ace_interact_menu_fnc_createAction;
