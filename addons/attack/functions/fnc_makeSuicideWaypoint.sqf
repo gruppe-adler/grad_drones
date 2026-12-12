@@ -53,14 +53,14 @@ _waypointGroup setVariable ["LockOnCircles", _existingSuicideWaypoints, true];
 	_search4TargetsCircle remoteExec ["hideObject", 0];				// hide circle for everyone
 	// show circle for Zeus
 	["zen_common_execute", [{
-			params ["_search4TargetsCircle", "_searchRadius"];
+			params ["_search4TargetsCircle", "_searchRadius", "_waypointGroup", "_circleCenter"];
 			private _hide = isNull curatorCamera;	// hide if not in Zeus mode
 			_search4TargetsCircle hideObject _hide;
 			if (!_hide) then {	playSound "Beep_Target"; };	// notification sound
 			_search4TargetsCircle setObjectScale _searchRadius/80;			// scale to proper size (circle has a 80m radius by default)
 
 			// 2D circle on map
-			_search4TargetsCircleMarker = createMarkerLocal [format ["search4TargetsCircleMarker_%1_%2", _waypoint, diag_tickTime], getPos _circleCenter];
+			_search4TargetsCircleMarker = createMarkerLocal [format ["search4TargetsCircleMarker_%1_%2", _waypointGroup, diag_tickTime], getPos _circleCenter];
 			_search4TargetsCircleMarker setMarkerShapeLocal "ELLIPSE";
 			_search4TargetsCircleMarker setMarkerSizeLocal [_searchRadius, _searchRadius];
 			_search4TargetsCircleMarker setMarkerAlphaLocal 0.7;
@@ -83,7 +83,7 @@ _waypointGroup setVariable ["LockOnCircles", _existingSuicideWaypoints, true];
 				deleteMarker _search4TargetsCircleMarker;
 			};
 		}, 
-		[_search4TargetsCircle, _searchRadius]], 
+		[_search4TargetsCircle, _searchRadius, _waypointGroup, _circleCenter]],	// parameter list
 		allCurators
 	] call CBA_fnc_targetEvent;
 
