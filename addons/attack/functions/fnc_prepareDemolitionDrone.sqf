@@ -12,6 +12,10 @@ Example:
 
 params ["_drone"];
 
+if !(_drone isKindOf "UAV_01_base_F") exitWith {
+	diag_log format ["fn_prepareDemolitionDrone.sqf: Type '%1' does not support demolition", typeOf _drone];
+};
+
 private _demoBlock = "ModuleExplosive_DemoCharge_F" createVehicle position _drone;	// spawn demolition block
 _demoBlock attachTo [_drone, [0, 0.03, 0.14]];			// attach to drone
 _demoBlock setVectorDirAndUp [[-1,0,0], [0,0,1]];	// rotate 90°
