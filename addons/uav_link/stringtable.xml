@@ -2,8 +2,8 @@
 <Project name="grad_drones">
     <Package name="Uav_Link">
         <Key ID="STR_grad_drones_Uav_Link_GradDrones">
-            <English>Gruppe Adler Drones</English>
-            <German>Gruppe Adler Drones</German>
+            <English>GRAD Drones</English>
+            <German>GRAD Drones</German>
         </Key>
         <Key ID="STR_grad_drones_Uav_Link_TacticalTrainingTeam">
             <English>Tactical Training Team</English>

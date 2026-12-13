@@ -2,8 +2,8 @@
 <Project name="grad_drones">
     <Package name="Attack">
         <Key ID="STR_grad_drones_attack_GradDrones">
-            <English>Gruppe Adler Drones</English>
-            <German>Gruppe Adler Drones</German>
+            <English>GRAD Drones</English>
+            <German>GRAD Drones</German>
         </Key>
         <Key ID="STR_grad_drones_attack_autocreateDemoBlocksWithSuicideWaypoints_description">
             <English>When selected all drones, associated with a newly created suicide waypoint, automatically get demolition blocks attached.</English>
