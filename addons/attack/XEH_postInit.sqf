@@ -44,7 +44,6 @@ if (!hasInterface) exitWith {};
 		private _map = findDisplay 312 displayCtrl 50;
 		_map ctrlAddEventHandler ["Draw", toString {
 			private _map = (_this#0);
-			// (_this#0) drawLine [getPos zeus1, getPos drone1, [1,0,0,1]];
 			{
 				_x params ["_drone"];
 				private _target = _drone getVariable ["suicideTarget", objNull];
@@ -53,10 +52,11 @@ if (!hasInterface) exitWith {};
 				};
 			} forEach GVAR(SuicideDrones);
 		}];	
+		diag_log "grad_drones:XEH_postInit.sqf: Registered draw handler for suicide drone targets on Zeus map";
 	}, nil, 
 	// timeout time and code
 	5, 
-	{ diag_log "initPlayerLocal.sqf: Couldn't register draw handler for suicide drone targets on Zeus map" }
+	{ diag_log "grad_drones:XEH_postInit.sqf: Couldn't register draw handler for suicide drone targets on Zeus map" }
 	] call CBA_fnc_waitUntilAndExecute;
 
 	// remember which waypoint was last selected by Zeus
@@ -97,6 +97,10 @@ if (!hasInterface) exitWith {};
 			};			
 		} forEach _LockOnCircles;
 	}];
+
+	// allow Zeus to add demolition charges to drones from the pilot seat
+	private _prepareDemolitionDroneFromPilotSeatAction = ["prepareDemolitionDroneFromPilotSeat","Prepare Demolition Drone","\A3\ui_f\data\igui\cfg\simpleTasks\types\destroy_ca.paa", { (vehicle remoteControlled player) call FUNC(prepareDemolitionDrone);  },{ ((attachedObjects vehicle remoteControlled player) select { _x isKindOf "ModuleExplosive_DemoCharge_F"}) isEqualTo [] }] call ace_interact_menu_fnc_createAction;
+ 	["UAV_01_base_F", 1, ["ACE_SelfActions"], _prepareDemolitionDroneFromPilotSeatAction, true] call ace_interact_menu_fnc_addActionToClass;
 
     [_thisType, _thisId] call CBA_fnc_removeEventHandler;	// remove event immediately
 }] call CBA_fnc_addEventHandlerArgs;
