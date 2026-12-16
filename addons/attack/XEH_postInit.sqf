@@ -99,10 +99,6 @@ if (!hasInterface) exitWith {};
 		} forEach _LockOnCircles;
 	}];
 
-	// allow Zeus to add demolition charges to drones from the pilot seat
-	private _prepareDemolitionDroneFromPilotSeatAction = ["prepareDemolitionDroneFromPilotSeat","Prepare Demolition Drone","\A3\ui_f\data\igui\cfg\simpleTasks\types\destroy_ca.paa", { (vehicle remoteControlled player) call FUNC(prepareDemolitionDrone);  },{ ((attachedObjects vehicle remoteControlled player) select { _x isKindOf "ModuleExplosive_DemoCharge_F"}) isEqualTo [] }] call ace_interact_menu_fnc_createAction;
- 	["UAV_01_base_F", 1, ["ACE_SelfActions"], _prepareDemolitionDroneFromPilotSeatAction, true] call ace_interact_menu_fnc_addActionToClass;
-
     [_thisType, _thisId] call CBA_fnc_removeEventHandler;	// remove event immediately
 }] call CBA_fnc_addEventHandlerArgs;
 
@@ -135,5 +131,10 @@ if (GVAR(hasLXWS)) then {
 private _makeSuicideWaypointAction = ["makeSuicideWaypoint","Make Suicide Waypoint","\a3\ui_f_curator\data\CfgWrapperUI\Cursors\curatorMoveIn_ca.paa",{ { _x call FUNC(makeSuicideWaypoint); } forEach curatorSelected#2; },{ true /* define condition */}] call ace_interact_menu_fnc_createAction;
 [["ACE_ZeusActions", "ZeusWaypoints"], _makeSuicideWaypointAction] call ace_interact_menu_fnc_addActionToZeus;
 
+// allow Zeus to add demolition charges to drones from the pilot seat
+private _prepareDemolitionDroneFromPilotSeatAction = ["prepareDemolitionDroneFromPilotSeat","Prepare Demolition Drone","\A3\ui_f\data\igui\cfg\simpleTasks\types\destroy_ca.paa", { (vehicle remoteControlled player) call FUNC(prepareDemolitionDrone);  },{ !isNull (getAssignedCuratorLogic player) && { ((attachedObjects vehicle remoteControlled player) select { _x isKindOf "ModuleExplosive_DemoCharge_F"}) isEqualTo [] } }] call ace_interact_menu_fnc_createAction;
+["UAV_01_base_F", 1, ["ACE_SelfActions"], _prepareDemolitionDroneFromPilotSeatAction, true] call ace_interact_menu_fnc_addActionToClass;
+
+// allow Pilot to detonate attached demolition charges
 private _detonateDroneAction = ["detonateDrone","Detonate Drone","\A3\ui_f\data\igui\cfg\simpleTasks\types\destroy_ca.paa", { (vehicle remoteControlled player) setDamage 1;  },{ ((attachedObjects vehicle remoteControlled player) select { _x isKindOf "ModuleExplosive_DemoCharge_F"}) isNotEqualTo [] }] call ace_interact_menu_fnc_createAction;
  ["UAV_01_base_F", 1, ["ACE_SelfActions"], _detonateDroneAction, true] call ace_interact_menu_fnc_addActionToClass;

@@ -8,11 +8,11 @@ class EditorData
 	toggles=513;
 	class ItemIDProvider
 	{
-		nextID=35;
+		nextID=37;
 	};
 	class Camera
 	{
-		pos[]={2307.4153,202.53291,5517.1006};
+		pos[]={2261.2163,38.877697,5641.0483};
 		dir[]={-0.35130367,-0.73515135,0.57982725};
 		up[]={-0.38094601,0.67789352,0.62875444};
 		aside[]={0.8552922,-1.9394793e-07,0.51820284};
@@ -154,7 +154,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=15;
+		items=16;
 		class Item0
 		{
 			dataType="Group";
@@ -174,6 +174,7 @@ class Mission
 					class Attributes
 					{
 						name="z1";
+						description="Zeus slot";
 						isPlayer=1;
 					};
 					id=1;
@@ -636,6 +637,69 @@ class Mission
 			id=31;
 			type="B_Boat_Armed_01_minigun_F";
 			atlOffset=4.7487445;
+		};
+		class Item15
+		{
+			dataType="Group";
+			side="West";
+			class Entities
+			{
+				items=1;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={2239.6841,5.9426861,5664.5488};
+					};
+					side="West";
+					flags=7;
+					class Attributes
+					{
+						name="nz1";
+						description="non-Zeus slot";
+						isPlayable=1;
+					};
+					id=36;
+					type="B_soldier_UAV_F";
+					atlOffset=-4.7683716e-07;
+					class CustomAttributes
+					{
+						class Attribute0
+						{
+							property="speaker";
+							expression="_this setspeaker _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="STRING";
+									value="Male11ENG";
+								};
+							};
+						};
+						class Attribute1
+						{
+							property="pitch";
+							expression="_this setpitch _value;";
+							class Value
+							{
+								class data
+								{
+									singleType="SCALAR";
+									value=1.03;
+								};
+							};
+						};
+						nAttributes=2;
+					};
+				};
+			};
+			class Attributes
+			{
+			};
+			id=35;
+			atlOffset=-4.7683716e-07;
 		};
 	};
 };
