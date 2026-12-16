@@ -42,6 +42,7 @@ if (!hasInterface) exitWith {};
 	// draw on map (2D space)
 	[{!isNull (findDisplay 312 displayCtrl 50)}, {
 		private _map = findDisplay 312 displayCtrl 50;
+		diag_log format ["grad_drones_attack:XEH_postInit.sqf: Curator map object is '%1'", _map];
 		_map ctrlAddEventHandler ["Draw", toString {
 			private _map = (_this#0);
 			{
@@ -52,11 +53,11 @@ if (!hasInterface) exitWith {};
 				};
 			} forEach GVAR(SuicideDrones);
 		}];	
-		diag_log "grad_drones:XEH_postInit.sqf: Registered draw handler for suicide drone targets on Zeus map";
+		diag_log "grad_drones_attack:XEH_postInit.sqf: Registered draw handler for suicide drone targets on Zeus map";
 	}, nil, 
 	// timeout time and code
 	5, 
-	{ diag_log "grad_drones:XEH_postInit.sqf: Couldn't register draw handler for suicide drone targets on Zeus map" }
+	{ diag_log "grad_drones_attack:XEH_postInit.sqf: Couldn't register draw handler for suicide drone targets on Zeus map" }
 	] call CBA_fnc_waitUntilAndExecute;
 
 	// remember which waypoint was last selected by Zeus
