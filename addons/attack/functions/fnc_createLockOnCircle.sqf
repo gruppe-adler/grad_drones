@@ -41,7 +41,7 @@ private _lockOnTriggerCircleMarkerName = format ["lockOnTriggerCircleMarker_%1_%
 		_lockOnTriggerCircleMarker setMarkerShapeLocal "ELLIPSE";
 		_lockOnTriggerCircleMarker setMarkerSizeLocal [_lockOnRadius, _lockOnRadius];
 		_lockOnTriggerCircleMarker setMarkerAlphaLocal 0.7;
-		_lockOnTriggerCircleMarker setMarkerColorLocal "ColorYellow";
+		_lockOnTriggerCircleMarker setMarkerColorLocal "ColorOrange";
 		_lockOnTriggerCircleMarker setMarkerBrushLocal "SolidBorder";
 	}, 
 	[_helper, _lockOnRadius, _lockOnTriggerCircleMarkerName]], 

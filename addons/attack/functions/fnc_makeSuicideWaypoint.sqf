@@ -70,7 +70,7 @@ if (GVAR(autocreateDemoBlocksWithSuicideWaypoints)) then {
 			_search4TargetsCircleMarker setMarkerShapeLocal "ELLIPSE";
 			_search4TargetsCircleMarker setMarkerSizeLocal [_searchRadius, _searchRadius];
 			_search4TargetsCircleMarker setMarkerAlphaLocal 0.7;
-			_search4TargetsCircleMarker setMarkerColorLocal "ColorYellow";
+			_search4TargetsCircleMarker setMarkerColorLocal "ColorOrange";
 			_search4TargetsCircleMarker setMarkerBrushLocal "SolidBorder";
 
 
