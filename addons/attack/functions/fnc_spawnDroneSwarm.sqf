@@ -43,18 +43,20 @@ if (_spawnerObjects isEqualTo []) then {
 };
 {
 	private _spawnerObj = _x;
-	private _drone = [getPos _spawnerObj, getDir _spawnerObj, _droneClass, _group, false] call BIS_fnc_spawnVehicle;
-	// TODO Implementierung mit createVehicle und createVehicleCrew
-
-	private _dronePos = getPos (_drone#0);
-	_drone#0 setPos [_dronePos#0, _dronePos#1, getPos _spawnerObj select 2];	// BIS_fnc_spawnVehicle spawns drones in the air; this is not always what we want
+	private _spawnPos = getPos _spawnerObj;
+	private _special = ["NONE", "FLY"] select (_spawnPos#2 > 0.5);	// if the spawner object is in the air, spawn the drone in "FLY" mode
+	private _drone = createVehicle [_droneClass, _spawnPos, [], 10, _special];
+	_drone setDir (getDir _spawnerObj);
+	createVehicleCrew _drone;
+	(crew _drone) joinSilent _group;
+	_group addVehicle _drone;
 
 	if (_spawnerObj isKindOf "Air") then {
-		_drone#0 engineOn (isEngineOn _spawnerObj);
+		_drone engineOn (isEngineOn _spawnerObj);
 	};
 
 	if (!isNull _target) then {
-		_drone#0 call grad_drones_attack_fnc_prepareDemolitionDrone;
+		_drone call grad_drones_attack_fnc_prepareDemolitionDrone;
 	};
 } forEach _spawnerObjects;
 
