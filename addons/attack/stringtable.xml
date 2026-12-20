@@ -33,5 +33,11 @@
         <Key ID="STR_grad_drones_attack_subCategory">
             <English>Attack drones</English>
         </Key>
+        <Key ID="STR_grad_drones_attack_visualContactLostTimeout_description">
+            <English>If drone loses visual contact, with its target, for this amount of time (in seconds), the target lock is broken. This makes hiding behind obstacles an effective countermeasure.</English>
+        </Key>
+        <Key ID="STR_grad_drones_attack_visualContactLostTimeout_displayName">
+            <English>Visual contact lost timeout</English>
+        </Key>
     </Package>
 </Project>

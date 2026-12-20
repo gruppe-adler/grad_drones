@@ -156,7 +156,7 @@ if (GVAR(autocreateDemoBlocksWithSuicideWaypoints)) then {
 					}, 
 					{ /* no reaction if it re-appears */ }, 
 					_drone,	// parameter 
-					3, 	// timeout in seconds
+					GVAR(visualContactLostTimeout), 	// timeout in seconds
 					{	// timeout code						
 						// If target is not visible for the entire timeout, the target lock is broken. 
 						// This makes hiding behind obstacles an effective countermeasures.

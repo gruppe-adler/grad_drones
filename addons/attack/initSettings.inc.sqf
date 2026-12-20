@@ -30,3 +30,11 @@
     [LSTRING(GradDrones), LSTRING(subCategory)],
     [0.1, 1, 0.3, 2]
 ] call CBA_fnc_addSetting;
+
+[
+    QGVAR(visualContactLostTimeout),
+    "SLIDER",
+    [LSTRING(visualContactLostTimeout_displayName), LSTRING(visualContactLostTimeout_description)],
+    [LSTRING(GradDrones), LSTRING(subCategory)],
+    [0.2, 10, 3, 1]
+] call CBA_fnc_addSetting;
