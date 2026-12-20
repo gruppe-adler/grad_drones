@@ -29,5 +29,11 @@ For starters it mostly modifies the AR-2 Darter drones.
     - only 1x hard-coded sniper rifle at the moment; needs to be extended
 - The `uav_link` sub-module causes the drone **video signal to deteriorate** with distance (when using the UAVTerminal).
 
+
+# Known issues
+- Attacking targets on ships with suicide waypoints does not always work. Vanilla drones then resist the pull force to well and might never crash into the target.
+- Smoke (incl. [Splendid Smoke](https://steamcommunity.com/sharedfiles/filedetails/?id=770418577)) is not effective as a countermeasure to hide from drones.
+
+
 # Contribution
 Suggestions and PRs are welcome. 

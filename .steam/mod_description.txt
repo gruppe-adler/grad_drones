@@ -37,12 +37,15 @@ For starters it mostly modifies the AR-2 Darter drones.
 [/list]
 
 [h2]All drones[/h2]
-Adds drone [b]video signal to deteriorate[/b] with distance (when using the UAVTerminal).
+Causes drone [b]video signal to deteriorate[/b] with distance (when using the UAVTerminal).
 
 [hr][/hr]
 
 [h1]Known issues[/h1]
-Attacking targets on ships with suicide waypoints does not always work. Vanilla drones then resist the pull force to well and might never crash into the target.
+[list]
+    [*]Attacking targets on ships with suicide waypoints does not always work. Vanilla drones then resist the pull force to well and might never crash into the target.
+    [*]Smoke (incl. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=770418577]Splendid Smoke[/url]) is not effective as a countermeasure to hide from drones.
+[/list]
 
 [h1]Contribution[/h1]
 Suggestions and PRs are welcome. 
