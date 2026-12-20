@@ -1,0 +1,48 @@
+[h1]What is it?[/h1]
+[b]Gruppe Adler Drones[/b] enhances on the Vanilla Arma drones and its 2035 assets. 
+
+It intends to bring the capability of drones closer to those of our current real-life drone age.
+
+[hr][/hr]
+
+[h1]What does it do?[/h1]
+For starters it mostly modifies the AR-2 Darter drones.
+[h2]AR-2 Darter[/h2]
+[list]
+    [*]noise emitted by a Darter gets much louder
+    [*]tools for Zeuses and scripters with the ability to create
+    [list]
+        [*][b]demolition drones[/b] (using attached explosive charges)
+        [*][b]drone swarms[/b]
+        [*][b]suicide waypoints[/b]
+        [list]
+            [*]When those are reached, drones lock onto visible targets and steer themselves into them.
+        [/list]
+    [/list]
+    [*]makes [b]explosive charges[/b] attached to drones (e.g. by players) [b]explode on impact[/b]
+    [list]
+        [*]explosion can also be triggered manually from the pilot seat (via [url=https://ace3.acemod.org/wiki/feature/interaction]ACE action[/url])
+        [list]
+            [*]in addition Zeuses can attach an explosive charge from the pilot seat (via [url=https://ace3.acemod.org/wiki/feature/interaction]ACE action[/url])
+        [/list]
+    [/list]
+[/list]
+
+[h2]AP-5 Bustard[/h2]
+[url=https://ace3.acemod.org/wiki/feature/interaction]ACE action[/url] allows to equip an [url=https://armedassault.fandom.com/wiki/AP-5_Bustard_(Western_Sahara)]AP-5 Bustard[/url]) with a sniper rifle.
+[list]
+    [*][url=https://store.steampowered.com/app/1681170]Western Sahara cDLC[/url] required for this feature to be used
+    [*]only 1x hard-coded sniper rifle at the moment; needs to be extended
+[/list]
+
+[h2]All drones[/h2]
+Adds drone [b]video signal to deteriorate[/b] with distance (when using the UAVTerminal).
+
+[hr][/hr]
+
+[h1]Known issues[/h1]
+Attacking targets on ships with suicide waypoints does not always work. Vanilla drones then resist the pull force to well and might never crash into the target.
+
+[h1]Contribution[/h1]
+Suggestions and PRs are welcome. 
+The Github repository is here: [url=https://github.com/gruppe-adler/grad_drones]https://github.com/gruppe-adler/grad_drones[/url]
