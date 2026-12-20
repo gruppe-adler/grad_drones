@@ -9,7 +9,8 @@ It intends to bring the capability of drones closer to those of our current real
 For starters it mostly modifies the AR-2 Darter drones.
 [h2]AR-2 Darter[/h2]
 [list]
-    [*]noise emitted by a Darter gets much louder
+    [*]increased max speed (AI up to 180 km/h; players up to 190 km/h)
+    [*]noise emitted gets much louder
     [*]tools for Zeuses and scripters with the ability to create
     [list]
         [*][b]demolition drones[/b] (using attached explosive charges)

@@ -12,7 +12,9 @@ It intends to bring the capability of drones closer to those of our current real
 # What does it do?
 For starters it mostly modifies the AR-2 Darter drones.
 
-- The `sound` sub-module makes the **noise emitted by a Darter much louder**.
+- The `sound` sub-module (should better be called `config`)
+  - makes the **noise emitted by a Darter much louder**
+  - **increases the max speed for Darter** (AI up to 180 km/h; players up to 190 km/h)
 - The `attack` sub-module 
   - provides Zeuses and scripters with the ability to create
     - **demolition drones** (using attached explosive charges)

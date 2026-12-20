@@ -23,6 +23,21 @@ class CfgVehicles {
 	class Helicopter: Air {};
 	class Helicopter_Base_F: Helicopter {};
 	class UAV_01_base_F: Helicopter_Base_F {
+
+		//>>>>> Begin increase of max speed >>>>>>>>>>
+        maxSpeed = 200;	// Default is 100
+        
+        // Increase forward pitch authority to push through aerodynamic drag
+        cyclicForwardForceCoef = 1.8;	// Default is 1.2
+        
+        // Slightly boost lift so the drone maintains altitude while pitched steeply forward
+        liftForceCoef = 1.3; 	// Default is 1.0
+
+		bodyFrictionCoef=0.04;	// Default is 0.30000001
+		//<<<<<< End increase of max speed <<<<<<<<<<<
+
+
+		// increase external sounds
 		class Sounds
 		{
 			class Engine_Idle_Ext
