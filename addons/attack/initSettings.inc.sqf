@@ -16,6 +16,14 @@
 ] call CBA_fnc_addSetting;
 
 [
+    QGVAR(lockOnRadiusTimeout),
+    "SLIDER",
+    [LSTRING(lockOnRadiusTimeout_displayName), LSTRING(lockOnRadiusTimeout_description)],
+    [LSTRING(GradDrones), LSTRING(subCategory)],
+    [30, 300, 60, 0]
+] call CBA_fnc_addSetting;
+
+[
     QGVAR(pullForceRatio),
     "SLIDER",
     [LSTRING(pullForceRatio_displayName), LSTRING(pullForceRatio_description)],

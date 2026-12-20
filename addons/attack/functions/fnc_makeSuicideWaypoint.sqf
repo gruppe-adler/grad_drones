@@ -20,7 +20,6 @@ if !(_vics#0 isKindOf "UAV_01_base_F") exitWith {
 };
 
 private _waypoint = _this;
-private _timeout = 60;			// when to stop trying to reach the lock-on zone (in seconds)
 
 
 // visualize circle for Zeus at which target lock-on will be attempted
@@ -169,13 +168,13 @@ if (GVAR(autocreateDemoBlocksWithSuicideWaypoints)) then {
 		}, 0, [_drone, _isInfantry]] call CBA_fnc_addPerFrameHandler;
 	} forEach (assignedVehicles _waypointGroup);
 }, 
-[_waypointGroup, _circleCenter, _timeout], 	// parameter list (for condition and code)
+[_waypointGroup, _circleCenter], 	// parameter list (for condition and code)
 
 // timeout time and code
-_timeout, 
+GVAR(lockOnRadiusTimeout), 
 {
-	params ["_waypointGroup", "_circleCenter", "_timeout"];
-	["zen_common_showMessage", [format ["Suicide waypoint not reached before timeout of %1 seconds", _timeout]], allCurators] call CBA_fnc_targetEvent;	// send message to all curators
-	[_circleCenter] call grad_drones_attack_fnc_deleteLockOnCircle;	// remove green lock-on circles
+	params ["_waypointGroup", "_circleCenter"];
+	["zen_common_showMessage", [format ["Suicide waypoint not reached before timeout of %1 seconds", GVAR(lockOnRadiusTimeout)]], allCurators] call CBA_fnc_targetEvent;	// send message to all curators
+	[_circleCenter] call grad_drones_attack_fnc_deleteLockOnCircle;	// remove lock-on circle
 }
 ] call CBA_fnc_waitUntilAndExecute;

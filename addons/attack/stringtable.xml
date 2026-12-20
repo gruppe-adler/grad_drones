@@ -11,6 +11,12 @@
         <Key ID="STR_grad_drones_attack_autocreateDemoBlocksWithSuicideWaypoints_displayName">
             <English>Auto-create demolition blocks with suicide waypoints</English>
         </Key>
+        <Key ID="STR_grad_drones_attack_lockOnRadiusTimeout_description">
+            <English>Time (in seconds) in which to reach the lock-on circle. If group leader drone does not reach it in time, the waypoint will no longer be a suicide waypoint.</English>
+        </Key>
+        <Key ID="STR_grad_drones_attack_lockOnRadiusTimeout_displayName">
+            <English>Lock-on radius timeout</English>
+        </Key>
         <Key ID="STR_grad_drones_attack_lockOnRadius_description">
             <English>When drone is within this radius (in meters) to a suicide waypoint, it will start looking for a target to lock onto.</English>
             <German>Wenn die Drohne sich in diesem Radius (in Metern) zu einem Suizid-Wegpunkt befindet, wird sie mit der Suche nach einem Ziel fortfahren.</German>
