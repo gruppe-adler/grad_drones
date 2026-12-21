@@ -26,6 +26,7 @@ if ( _target isKindOf "CAManBase") then {
 	_topOfTarget = _bottomOfModel vectorAdd [0,0, _heightOfModel];	// return top of model for non-infantry targets
 };
 
-_ret = [objNull, "VIEW"] checkVisibility [getPosASL _drone, _topOfTarget] != 0;
+private _LOD = ["VIEW", "IFIRE"] select (_target isKindOf "UAV_01_base_F");	// use IFIRE for AR-2 Darter drones, VIEW for all other targets
+_ret = [objNull, _LOD] checkVisibility [getPosASL _drone, _topOfTarget] != 0;
 
 _ret;
