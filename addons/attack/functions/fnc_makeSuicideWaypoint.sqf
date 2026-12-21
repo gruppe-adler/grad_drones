@@ -16,7 +16,7 @@ params ["_waypointGroup","_waypointIndex"];
 // plausibility check
 private _vics = assignedVehicles _waypointGroup;
 if !(_vics#0 isKindOf "UAV_01_base_F") exitWith {
-	diag_log format ["fn_makeSuicideWaypoint.sqf: Type %1 does not support suicide waypoint", typeOf (_vics#0)];
+	diag_log format ["grad_drones_attack:fnc_makeSuicideWaypoint.sqf: Type %1 does not support suicide waypoint", typeOf (_vics#0)];
 };
 
 private _waypoint = _this;

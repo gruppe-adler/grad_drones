@@ -13,13 +13,13 @@ Example:
 params ["_drone"];
 
 if !(_drone isKindOf "UAV_01_base_F") exitWith {
-	diag_log format ["fn_prepareDemolitionDrone.sqf: Type '%1' does not support demolition", typeOf _drone];
+	diag_log format ["grad_drones_attack:fn_prepareDemolitionDrone.sqf: Type '%1' does not support demolition", typeOf _drone];
 };
 
 
 private _chargePresent = ( ((attachedObjects _drone) select { _x isKindOf "ModuleExplosive_DemoCharge_F"}) isNotEqualTo []);
 if (_chargePresent) exitWith {
-	diag_log format ["fn_prepareDemolitionDrone.sqf: Drone '%1' already has '%2' attached. Won't add another charge.", _drone, attachedObjects _drone];
+	diag_log format ["grad_drones_attack:fn_prepareDemolitionDrone.sqf: Drone '%1' already has '%2' attached. Won't add another charge.", _drone, attachedObjects _drone];
 };
 
 

@@ -18,7 +18,7 @@ params ["_drone", "_target"];
 
 // plausibility check
 if ( (!alive _drone) || { !alive _target } ) exitWith {
-	diag_log "fnc_attackTarget.sqf: Either drone or target not alive. Aborting function.";
+	diag_log "grad_drones_attack:fnc_attackTarget.sqf: Either drone or target not alive. Aborting function.";
 };
 
 
@@ -54,8 +54,10 @@ private _isInfantry = _target isKindOf "CAManBase";
 
 	private _target = _drone getVariable ["suicideTarget", objNull];
 
-	if ((!alive _drone) || { !alive _target } ) then {			
-		["zen_common_showMessage", ["Lost contact with target"], allCurators] call CBA_fnc_targetEvent;	// send message to all curators
+	if ((!alive _drone) || { !alive _target } ) then {
+		if (!alive _target) then {
+			["zen_common_showMessage", ["Lost contact with target"], allCurators] call CBA_fnc_targetEvent;	// send message to all curators
+		};
 		_drone setVariable ["suicideTarget", objNull, true];
 		[_handle] call CBA_fnc_removePerFrameHandler;	// exit loop
 	};
@@ -82,6 +84,7 @@ private _isInfantry = _target isKindOf "CAManBase";
 				// If target is not visible for the entire timeout, the target lock is broken. 
 				// This makes hiding behind obstacles an effective countermeasures.
 				_this setVariable ["suicideTarget", objNull, true];
+				diag_log format ["grad_drones_attack:fnc_attackTarget.sqf: Visual contact lost with target for %1s. Breaking target lock.", GVAR(visualContactLostTimeout)];
 			}	
 		] call CBA_fnc_waitUntilAndExecute;
 	};

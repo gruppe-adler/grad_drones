@@ -16,7 +16,7 @@ params ["_drone"];
 
 private _validDroneTypes = "UAV_02_Base_lxWS";
 if !(_drone isKindOf _validDroneTypes) exitWith {
-	diag_log format ["fnc_prepareSniperDrone.sqf: Only drones of type '%1' are supported, but '%2' was given.", _validDroneTypes, typeOf _drone];
+	diag_log format ["grad_drones_attack:fnc_prepareSniperDrone.sqf: Only drones of type '%1' are supported, but '%2' was given.", _validDroneTypes, typeOf _drone];
 };
 
 
