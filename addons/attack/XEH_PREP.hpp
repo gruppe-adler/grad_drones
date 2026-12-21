@@ -1,3 +1,4 @@
+PREP(attackTarget);
 PREP(createLockOnCircle);
 PREP(deleteLockOnCircle);
 PREP(makeSuicideWaypoint);

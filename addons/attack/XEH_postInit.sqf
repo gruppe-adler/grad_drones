@@ -60,6 +60,20 @@ if (!hasInterface) exitWith {};
 	{ diag_log "grad_drones_attack:XEH_postInit.sqf: Couldn't register draw handler for suicide drone targets on Zeus map" }
 	] call CBA_fnc_waitUntilAndExecute;
 
+	// react to DESTROY waypoints being placed on enemy units
+	(getAssignedCuratorLogic player) addEventHandler ["CuratorWaypointPlaced", {
+		params ["_curator", "_group", "_waypointID"];
+
+		private _newWaypoint = [_group,_waypointID];
+		if ((waypointType _newWaypoint) isEqualTo "DESTROY") then {
+			private _target = waypointAttachedVehicle _newWaypoint;
+			{
+				private _drone = _x;			
+				[_drone, _target] call FUNC(attackTarget);
+			} forEach (assignedVehicles _group);
+		};
+	}];
+
 	// remember which waypoint was last selected by Zeus
 	(getAssignedCuratorLogic player) addEventHandler ["CuratorWaypointSelectionChanged", {
 		params ["_curator", "_group", "_waypointID"];
