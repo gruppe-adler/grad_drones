@@ -64,13 +64,28 @@ if (!hasInterface) exitWith {};
 	(getAssignedCuratorLogic player) addEventHandler ["CuratorWaypointPlaced", {
 		params ["_curator", "_group", "_waypointID"];
 
-		private _newWaypoint = [_group,_waypointID];
-		if ((waypointType _newWaypoint) isEqualTo "DESTROY") then {
-			private _target = waypointAttachedVehicle _newWaypoint;
+		if ((waypointType [_group, _waypointID]) isEqualTo "DESTROY") then {
+
+			[{	// condition code
+				params ["_group", "_waypointID"];
+				_waypointID == currentWaypoint _group;
+			}, 
 			{
-				private _drone = _x;			
-				[_drone, _target] call FUNC(attackTarget);
-			} forEach (assignedVehicles _group);
+				params ["_group", "_waypointID"];
+				private _target = waypointAttachedVehicle [_group, _waypointID];
+				{
+					private _drone = _x;			
+					[_drone, _target] call FUNC(attackTarget);
+				} forEach (assignedVehicles _group);
+			}, 
+			[_group, _waypointID],
+			GVAR(lockOnRadiusTimeout), 
+			{
+				params ["_group", "_waypointID"];
+				["zen_common_showMessage", [format ["Suicide waypoint not reached before timeout of %1 seconds", GVAR(lockOnRadiusTimeout)]], allCurators] call CBA_fnc_targetEvent;	// send message to all curators
+				deleteWaypoint [_group, _waypointID];
+			}
+			] call CBA_fnc_waitUntilAndExecute;
 		};
 	}];
 
