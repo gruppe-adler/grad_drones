@@ -24,6 +24,7 @@ For starters it mostly modifies the AR-2 Darter drones.
   - makes **explosive charges** attached to drones (e.g. by players) **explode on impact** - see [demo video](https://youtu.be/kKFMwT_JN5U)
     - explosion can also be triggered manually from the pilot seat (via [ACE action](https://ace3.acemod.org/wiki/feature/interaction)) - see [demo video](https://youtu.be/klsaiJqxdhQ)
       - in addition Zeuses can attach an explosive charge from the pilot seat (via [ACE action](https://ace3.acemod.org/wiki/feature/interaction))
+    - see [wiki page on explosive triggers](https://github.com/gruppe-adler/grad_drones/wiki/trigger-ACE_Explosives-on-impact) for necessary steps as a player
   - allows to equip an [AP-5 Bustard](https://armedassault.fandom.com/wiki/AP-5_Bustard_(Western_Sahara)) with a sniper rifle (via [ACE Zeus action](https://ace3.acemod.org/wiki/feature/interaction))
     - [Western Sahara cDLC](https://store.steampowered.com/app/1681170) required for this feature to be used
     - only 1x hard-coded sniper rifle at the moment; needs to be extended

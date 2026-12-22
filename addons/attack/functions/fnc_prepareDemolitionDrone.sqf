@@ -32,7 +32,3 @@ _demoBlock setVectorDirAndUp [[-1,0,0], [0,0,1]];	// rotate 90°
 private _explosive = (attachedObjects _demoBlock)#0;
 _explosive addEventHandler ["Explode", {_this call craters_fnc_deform;}];
 
-_drone addMPEventHandler ["MPKilled", {		// when drone dies...
-	params ["_drone", "_killer", "_instigator", "_useEffects"];
-	{ _x setDamage 1; } forEach (attachedObjects _drone);	// ...trigger explosive charge
-}];

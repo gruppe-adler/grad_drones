@@ -5,17 +5,17 @@ class EditorData
 	angleGridStep=0.2617994;
 	scaleGridStep=1;
 	autoGroupingDist=10;
-	toggles=513;
+	toggles=1;
 	class ItemIDProvider
 	{
-		nextID=37;
+		nextID=50;
 	};
 	class Camera
 	{
-		pos[]={2261.2163,38.877697,5641.0483};
-		dir[]={-0.35130367,-0.73515135,0.57982725};
-		up[]={-0.38094601,0.67789352,0.62875444};
-		aside[]={0.8552922,-1.9394793e-07,0.51820284};
+		pos[]={2245.3921,17.083569,5654.5508};
+		dir[]={-0.43249854,-0.56895339,0.69945943};
+		up[]={-0.29922241,0.82236749,0.48391795};
+		aside[]={0.85053962,2.0325388e-07,0.52591729};
 	};
 };
 binarizationWanted=0;
@@ -34,13 +34,15 @@ addons[]=
 	"A3_Air_F_EPC_Plane_CAS_01",
 	"A3_Air_F_Heli_Light_01",
 	"A3_Air_F_Heli_Heli_Transport_03",
-	"A3_Boat_F_Boat_Armed_01"
+	"A3_Boat_F_Boat_Armed_01",
+	"A3_Weapons_F_Ammoboxes",
+	"ace_explosives"
 };
 class AddonsMetaData
 {
 	class List
 	{
-		items=11;
+		items=13;
 		class Item0
 		{
 			className="A3_Characters_F";
@@ -118,6 +120,20 @@ class AddonsMetaData
 			author="Bohemia Interactive";
 			url="https://www.arma3.com";
 		};
+		class Item11
+		{
+			className="A3_Weapons_F";
+			name="Arma 3 Alpha - Weapons and Accessories";
+			author="Bohemia Interactive";
+			url="https://www.arma3.com";
+		};
+		class Item12
+		{
+			className="ace_explosives";
+			name="ACE3 - Explosives";
+			author="ACE-Team";
+			url="https://ace3.acemod.org/";
+		};
 	};
 };
 dlcs[]=
@@ -154,7 +170,7 @@ class Mission
 	};
 	class Entities
 	{
-		items=16;
+		items=19;
 		class Item0
 		{
 			dataType="Group";
@@ -700,6 +716,118 @@ class Mission
 			};
 			id=35;
 			atlOffset=-4.7683716e-07;
+		};
+		class Item16
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={2232.1267,6.2280111,5668.7271};
+				angles[]={6.278194,0,0.0024897563};
+			};
+			side="Empty";
+			flags=4;
+			class Attributes
+			{
+			};
+			id=37;
+			type="Box_NATO_AmmoOrd_F";
+		};
+		class Item17
+		{
+			dataType="Group";
+			side="East";
+			class Entities
+			{
+				items=2;
+				class Item0
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={2448.9751,74.075996,5682.1196};
+					};
+					side="East";
+					flags=6;
+					class Attributes
+					{
+					};
+					id=48;
+					type="O_UAV_AI";
+					atlOffset=2.2888184e-05;
+				};
+				class Item1
+				{
+					dataType="Object";
+					class PositionInfo
+					{
+						position[]={2448.9692,74.226234,5682.1138};
+					};
+					side="East";
+					flags=4;
+					class Attributes
+					{
+					};
+					id=49;
+					type="O_UAV_AI";
+					atlOffset=0.15072632;
+				};
+			};
+			class Attributes
+			{
+			};
+			class CrewLinks
+			{
+				class LinkIDProvider
+				{
+					nextID=2;
+				};
+				class Links
+				{
+					items=2;
+					class Item0
+					{
+						linkID=0;
+						item0=48;
+						item1=47;
+						class CustomData
+						{
+							role=1;
+						};
+					};
+					class Item1
+					{
+						linkID=1;
+						item0=49;
+						item1=47;
+						class CustomData
+						{
+							role=2;
+							turretPath[]={0};
+						};
+					};
+				};
+			};
+			id=46;
+			atlOffset=69.048393;
+		};
+		class Item18
+		{
+			dataType="Object";
+			class PositionInfo
+			{
+				position[]={2448.9692,143.27316,5682.064};
+			};
+			side="East";
+			flags=2;
+			class Attributes
+			{
+				reportRemoteTargets=1;
+				reportOwnPosition=1;
+			};
+			id=47;
+			type="O_UAV_01_F";
+			atlOffset=69.048393;
 		};
 	};
 };
