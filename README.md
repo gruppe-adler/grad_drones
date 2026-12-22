@@ -6,7 +6,7 @@
 
 It intends to bring the capability of drones closer to those of our current real-life drone age.
 
-![](./pics/grad_drones.jpg)
+<img src="./pics/grad_drones.jpg" width="300">
 
 
 # What does it do?
