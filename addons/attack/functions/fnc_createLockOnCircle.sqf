@@ -37,7 +37,7 @@ private _lockOnTriggerCircleMarkerName = format ["lockOnTriggerCircleMarker_%1_%
 		_lockOnTriggerCircle setObjectScale _lockOnRadius/40;			// scale to proper size (circle has a 40m radius by default)				
 
 		// 2D circle on map
-		_lockOnTriggerCircleMarker = createMarkerLocal [_lockOnTriggerCircleMarkerName, getWPPos _waypoint];
+		private _lockOnTriggerCircleMarker = createMarkerLocal [_lockOnTriggerCircleMarkerName, getWPPos _waypoint];
 		_lockOnTriggerCircleMarker setMarkerShapeLocal "ELLIPSE";
 		_lockOnTriggerCircleMarker setMarkerSizeLocal [_lockOnRadius, _lockOnRadius];
 		_lockOnTriggerCircleMarker setMarkerAlphaLocal 0.7;

@@ -64,7 +64,7 @@ private _isInfantry = _target isKindOf "CAManBase";
 
 	// add a pull force from drone towards the target
 	private _forwardVector = vectorNormalized ((getPos _target) vectorDiff (getPos _drone));
-	_pullForce = _forwardVector vectorMultiply (GVAR(pullForceRatio) * getMass _drone);
+	private _pullForce = _forwardVector vectorMultiply (GVAR(pullForceRatio) * getMass _drone);
 	_drone addForce [_pullForce, [0,0,0]];
 
 	// detonate early on infantry targets (collision would take to long and looks silly)

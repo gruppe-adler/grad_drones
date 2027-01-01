@@ -48,7 +48,7 @@ _waypointGroup setVariable ["LockOnCircles", _existingSuicideWaypoints, true];
 	private _searchRadius = GVAR(lockOnRadius)*1.5;
 
 	// visualize search radius for Zeus
-	private _search4TargetsCircle = createSimpleObject ["\a3\Modules_F_Curator\Ordnance\surfaceHowitzer.p3d", getPos _circleCenter];
+	private _search4TargetsCircle = createSimpleObject ["\a3\Modules_F_Curator\Ordnance\surfaceHowitzer.p3d", getPosWorld _circleCenter];
 	_search4TargetsCircle remoteExec ["hideObject", 0];				// hide circle for everyone
 	// show circle for Zeus
 	["zen_common_execute", [{
@@ -59,7 +59,7 @@ _waypointGroup setVariable ["LockOnCircles", _existingSuicideWaypoints, true];
 			_search4TargetsCircle setObjectScale _searchRadius/80;			// scale to proper size (circle has a 80m radius by default)
 
 			// 2D circle on map
-			_search4TargetsCircleMarker = createMarkerLocal [format ["search4TargetsCircleMarker_%1_%2", _waypointGroup, diag_tickTime], getPos _circleCenter];
+			private _search4TargetsCircleMarker = createMarkerLocal [format ["search4TargetsCircleMarker_%1_%2", _waypointGroup, diag_tickTime], getPos _circleCenter];
 			_search4TargetsCircleMarker setMarkerShapeLocal "ELLIPSE";
 			_search4TargetsCircleMarker setMarkerSizeLocal [_searchRadius, _searchRadius];
 			_search4TargetsCircleMarker setMarkerAlphaLocal 0.7;

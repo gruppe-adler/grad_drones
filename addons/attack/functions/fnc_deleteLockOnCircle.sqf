@@ -12,7 +12,7 @@ Example:
 
 params ["_circleCenter"];
 
-{ deleteVehicle _x } forEach (attachedObjects _circleCenter);	// this includes _lockOnTriggerCircle
+deleteVehicle attachedObjects _circleCenter;	// this includes _lockOnTriggerCircle
 deleteVehicle _circleCenter;
 
 private _lockOnTriggerCircleMarker = _circleCenter getVariable ["LockOnTriggerCircleMarkerName", ""];
